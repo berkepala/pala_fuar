@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>5'li Dikey Slider (Sürüklenebilir)</title>
+    <style>
+        /* Basit tema sabitleri (root kullanılmadan) */
+        
+        * {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .slider {
+            position: relative;
+            margin: 0 auto;
+            padding: 20px 56px;
+            color: #fff;
+            overflow: hidden;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif
+        }
+        
+        .slider-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 0 0 10px 0;
+            color: #9aa0a6;
+            font-size: 14px;
+        }
+        
+        .viewport {
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+        /* yatay sürüklemeyi JS yönetiyor */
+        
+        .track {
+            display: flex;
+            gap: 16px;
+            will-change: transform;
+            transition: transform .5s ease;
+        }
+        
+        .card {
+            flex: 0 0 auto;
+            width: 200px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            border-radius: 20px;
+            background: #111 center/cover no-repeat;
+        }
+        
+        .media img {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .title {
+            padding: 10px 12px;
+            font-size: 14px;
+            color: #000;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            border-top: 1px solid rgba(255, 255, 255, .06)
+        }
+        /* Oklar */
+        
+        .nav {
+            position: absolute;
+            inset-block: 0;
+            display: flex;
+            align-items: center;
+            width: 56px;
+            pointer-events: none
+        }
+        
+        .nav.left {
+            left: 0;
+            justify-content: flex-start
+        }
+        
+        .nav.right {
+            right: 0;
+            justify-content: flex-end
+        }
+        
+        .nav button {
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: 1px solid rgb(0, 0, 0);
+            background: #fff;
+            color: #fff;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            pointer-events: auto;
+            opacity: .9;
+            transition: transform .15s ease, opacity .15s ease, background .15s ease
+        }
+        
+        .nav button:hover {
+            transform: scale(1.05);
+            opacity: 1;
+            background: #000000
+        }
+        
+        .nav svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: #000000;
+            stroke-width: 2
+        }
+        /* Drag sırasında görsel ipucu */
+        
+        .nav button:hover svg {
+            stroke: #fff;
+        }
+        
+        .dragging .track {
+            transition: none;
+            cursor: grabbing
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="slider" id="dikeySlider">
+
+        <div class="nav left">
+            <button type="button" data-dir="-1" aria-label="Geri">
+                <svg viewBox="0 0 24 24">
+                    <path d="M15 18l-6-6 6-6" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="viewport">
+            <div class="track">
+                <!-- KARTLAR -->
+                <article class="card">
+                    <div class="media"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Ürün 1"></div>
+                    <div class="title">Ürün Başlık 1</div>
+                </article>
+
+                <article class="card">
+                    <div class="media" style="background-image:url('https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=1200&auto=format&fit=crop');">
+                    </div>
+                    <div class="title">Ürün Başlık 2</div>
+                </article>
+
+                <article class="card">
+                    <div class="media"><img src="https://images.unsplash.com/photo-1520975922284-9bcd8dac4171?q=80&w=1200&auto=format&fit=crop" alt="Ürün 3"></div>
+                    <div class="title">Ürün Başlık 3</div>
+                </article>
+
+                <article class="card">
+                    <div class="media" style="background-image:url('https://images.unsplash.com/photo-1549880338-65ddcdfd017b?q=80&w=1200&auto=format&fit=crop');">
+                    </div>
+                    <div class="title">Ürün Başlık 4</div>
+                </article>
+
+                <article class="card">
+                    <div class="media"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop" alt="Ürün 5"></div>
+                    <div class="title">Ürün Başlık 5</div>
+                </article>
+
+                <article class="card">
+                    <div class="media"><img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?q=80&w=1200&auto=format&fit=crop" alt="Ürün 6"></div>
+                    <div class="title">Ürün Başlık 6</div>
+                </article>
+
+                <article class="card">
+                    <div class="media" style="background-image:url('https://images.unsplash.com/photo-1535083783855-76ae62b5013b?q=80&w=1200&auto=format&fit=crop');">
+                    </div>
+                    <div class="title">Ürün Başlık 7</div>
+                </article>
+            </div>
+        </div>
+
+        <div class="nav right">
+            <button type="button" data-dir="1" aria-label="İleri">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 6l6 6-6 6" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        /*
+                                                                                                                                                                                                                                  Özellikler:
+                                                                                                                                                                                                                                  - Desktop 5 / Tablet 3 / Mobil 2 görünür kart
+                                                                                                                                                                                                                                  - Sonsuz döngü (baş/son klonlar)
+                                                                                                                                                                                                                                  - Otomatik kaydırma (hover + sekme görünürlüğünde durur)
+                                                                                                                                                                                                                                  - Oklarla ve SÜRÜKLEYEREK kontrol (mouse + touch, pointer events)
+                                                                                                                                                                                                                                  - CSS değişkeni yok; ölçüler JS ile hesaplanır
+                                                                                                                                                                                                                                */
+        (function() {
+            const GAP = 16; // kartlar arası piksel
+            const AUTOPLAY_MS = 3000; // otomatik kayma süresi
+            const SLIDE_EASE_MS = 500; // animasyon süresi
+            const BG = '#0b0b0d';
+
+            const slider = document.getElementById('dikeySlider');
+            const viewport = slider.querySelector('.viewport');
+            const track = slider.querySelector('.track');
+            const prevBtn = slider.querySelector('button[data-dir="-1"]');
+            const nextBtn = slider.querySelector('button[data-dir="1"]');
+
+            let perView = getPerView();
+            let index = 0; // aktif kartın (sol kenarı) index’i; klonlarla birlikte
+            let timer = null;
+
+            function getPerView() {
+                const w = window.innerWidth;
+                if (w <= 700) return 2;
+                if (w <= 1200) return 3;
+                return 5;
+            }
+
+            function cardWidth() {
+                const vw = viewport.getBoundingClientRect().width;
+                return (vw - GAP * (perView - 1)) / perView;
+            }
+
+            function setCardSizes() {
+                const width = cardWidth();
+                slider.querySelectorAll('.card').forEach(el => {
+                    el.style.width = width + 'px';
+                });
+            }
+
+            // Klon kurulum
+            function setupClones() {
+                // var olan klonları sil
+                track.querySelectorAll('.__clone').forEach(c => c.remove());
+
+                const originals = Array.from(track.querySelectorAll('.card')).filter(c => !c.classList.contains('__clone'));
+                const head = originals.slice(0, perView).map(el => {
+                    const c = el.cloneNode(true);
+                    c.classList.add('__clone');
+                    return c;
+                });
+                const tail = originals.slice(-perView).map(el => {
+                    const c = el.cloneNode(true);
+                    c.classList.add('__clone');
+                    return c;
+                });
+
+                tail.forEach(c => track.insertBefore(c, track.firstChild));
+                head.forEach(c => track.appendChild(c));
+            }
+
+            function allCards() {
+                return Array.from(track.querySelectorAll('.card'));
+            }
+
+            function jumpTo(i) {
+                index = i;
+                const dx = -index * (cardWidth() + GAP);
+                track.style.transition = 'none';
+                track.style.transform = `translate3d(${dx}px,0,0)`;
+                // reflow ve transition geri aç
+                requestAnimationFrame(() => {
+                    void track.offsetHeight;
+                    track.style.transition = `transform ${SLIDE_EASE_MS}ms ease`;
+                });
+            }
+
+            function moveBy(delta) {
+                index += delta;
+                const dx = -index * (cardWidth() + GAP);
+                track.style.transition = `transform ${SLIDE_EASE_MS}ms ease`;
+                track.style.transform = `translate3d(${dx}px,0,0)`;
+            }
+
+            track.addEventListener('transitionend', () => {
+                const total = allCards().length;
+                if (index < perView) {
+                    index += (total - 2 * perView);
+                    jumpTo(index);
+                } else if (index >= total - perView) {
+                    index -= (total - 2 * perView);
+                    jumpTo(index);
+                }
+            });
+
+            function startAuto() {
+                stopAuto();
+                timer = setInterval(() => {
+                    if (isHovering || document.hidden || isDragging) return;
+                    moveBy(+1);
+                }, AUTOPLAY_MS);
+            }
+
+            function stopAuto() {
+                if (timer) {
+                    clearInterval(timer);
+                    timer = null;
+                }
+            }
+
+            // Hover takibi
+            let isHovering = false;
+            slider.addEventListener('mouseenter', () => {
+                isHovering = true;
+            });
+            slider.addEventListener('mouseleave', () => {
+                isHovering = false;
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    stopAuto();
+                } else {
+                    startAuto();
+                }
+            });
+
+            // Oklar
+            prevBtn.addEventListener('click', () => {
+                stopAuto();
+                moveBy(-1);
+                startAuto();
+            });
+            nextBtn.addEventListener('click', () => {
+                stopAuto();
+                moveBy(+1);
+                startAuto();
+            });
+
+            // SÜRÜKLEME (mouse + touch + pen)
+            let isDragging = false;
+            let startX = 0;
+            let startTranslate = 0;
+
+            // anlık translateX'i oku
+            function currentTranslate() {
+                const style = getComputedStyle(track).transform; // matrix(a,b,c,d,tx,ty)
+                if (style && style !== 'none') {
+                    const m = new DOMMatrix(style);
+                    return m.m41; // tx
+                }
+                return 0;
+            }
+
+            function onPointerDown(e) {
+                // sadece sol tık veya temas
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                isDragging = true;
+                slider.classList.add('dragging');
+                startX = e.clientX;
+                startTranslate = currentTranslate();
+                stopAuto();
+                track.style.transition = 'none';
+                track.setPointerCapture(e.pointerId);
+            }
+
+            function onPointerMove(e) {
+                if (!isDragging) return;
+                const dx = e.clientX - startX;
+                track.style.transform = `translate3d(${startTranslate + dx}px,0,0)`;
+            }
+
+            function onPointerUp(e) {
+                if (!isDragging) return;
+                isDragging = false;
+                slider.classList.remove('dragging');
+                track.releasePointerCapture(e.pointerId);
+
+                const dx = e.clientX - startX;
+                const step = cardWidth() + GAP;
+
+                // Kaç kartlık kayma? En az 1 kart, eşik 1/4 kart
+                let delta = 0;
+                if (Math.abs(dx) > step / 4) {
+                    delta = -Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / step));
+                }
+                track.style.transition = `transform ${SLIDE_EASE_MS}ms ease`;
+                if (delta !== 0) {
+                    moveBy(delta);
+                } else { // eski konuma dön
+                    const dxBack = -index * step;
+                    track.style.transform = `translate3d(${dxBack}px,0,0)`;
+                }
+                startAuto();
+            }
+
+            viewport.addEventListener('pointerdown', onPointerDown);
+            viewport.addEventListener('pointermove', onPointerMove);
+            window.addEventListener('pointerup', onPointerUp);
+            window.addEventListener('pointercancel', onPointerUp);
+            window.addEventListener('pointerleave', onPointerUp);
+
+            // Başlat / Resize
+            let resizeTO;
+
+            function setup() {
+                perView = getPerView();
+                setCardSizes();
+                setupClones();
+                // başlangıç: soldaki klonların hemen sağı
+                jumpTo(perView);
+            }
+            setup();
+
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTO);
+                resizeTO = setTimeout(() => {
+                    setup();
+                }, 120);
+            });
+
+            startAuto();
+        })();
+    </script>
+</body>
+
+</html>

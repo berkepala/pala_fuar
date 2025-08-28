@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shining — Kalemli Top | Showcase</title>
+
+    <!-- Yazı tipleri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="home">
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="Shining Jewelry Logo"></a>
+        </div>
+        <nav>
+            <input type="checkbox" id="nav" class="hidden">
+            <label for="nav" class="nav-btn">
+                <i class="first"></i>
+                <i class="second"></i>
+                <i class="third"></i>
+            </label>
+
+            <div class="nav-wrapper">
+                <ul>
+                    <li><a href="index.html" class="active">ANA SAYFA</a></li>
+                    <li><a href="kurumsal.html">KURUMSAL</a></li>
+                    <li><a href="urunler.html">ÜRÜNLER</a></li>
+                    <li><a href="iletisim.html">İLETİŞİM</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="bg"></div>
+        <div class="container grid">
+            <div>
+                <h2>Elmas kalem izini sahneye çıkar.</h2>
+                <p>Parıltıyı sadece altından değil, emeğimizden ve hikâyemizden alıyoruz. Shining Jewelry, altın top ve elmas kalemli top üretiminde zanaatkârlıkla teknolojiyi birleştirir.</p>
+                <div class="cta-row">
+                    <a class="btn-primary" href="urunler.html">Koleksiyonu Gör</a>
+                    <a class="btn-ghost" href="iletisim.html">Teklif Al</a>
+                </div>
+            </div>
+
+            <!-- SHOWCASE / SLIDER -->
+            <div class="showcase" id="koleksiyon" aria-label="Ürün Slider">
+                <div class="showcase-header">
+                    <div class="title">Öne Çıkan Kesimler</div>
+                    <div style="font-size:12px;opacity:.7;">Sürükle • Dokun • Oklarla Gez</div>
+                </div>
+
+                <div class="slider" data-shared="1" data-mode="partial" data-autoplay="1" aria-roledescription="carousel" aria-label="Kalemli Top Vitrini">
+                    <div class="track">
+                        <article class="card">
+                            <div class="media">
+                                <img class="media-img" src="images/model1.jpg" alt="130° dik kalemli altın top" loading="lazy" draggable="false">
+                            </div>
+                            <div class="content">
+                                <span class="tag">130° DİK</span>
+                                <div class="name">5 Sıra Dik Beşgen</div>
+                                <div class="meta">Ø 6 mm • 22K • Parlak zemin + dar kesim</div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="media">
+                                <img class="media-img" src="images/model2.png" alt="-45° kalemli altın top" loading="lazy" draggable="false">
+                            </div>
+                            <div class="content">
+                                <span class="tag">-45°</span>
+                                <div class="name">Yatay Sıra Slaş</div>
+                                <div class="meta">Ø 4 mm • 14K • -45° kalem, yoğun örüntü</div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="media">
+                                <img class="media-img" src="images/model3.png" alt="+45° kalemli altın top" loading="lazy" draggable="false">
+                            </div>
+                            <div class="content">
+                                <span class="tag">+45°</span>
+                                <div class="name">Çapraz Seri</div>
+                                <div class="meta">Ø 8 mm • 18K • geniş boşluklu parlak kenar</div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <div class="media">
+                                <img class="media-img" src="images/model7.png" alt="Oval 8×13 kalemli altın top" loading="lazy" draggable="false">
+                            </div>
+                            <div class="content">
+                                <span class="tag">OVAL</span>
+                                <div class="name">2 Sıra Dik Beşgen (8×13)</div>
+                                <div class="meta">22K • oval form • yüksek parlaklık</div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="controls">
+                        <div class="arrows">
+                            <button class="icon-btn" id="prev" aria-label="Geri">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2"
+                                      stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                            <button class="icon-btn" id="next" aria-label="İleri">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                      stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="dots" role="tablist" aria-label="Slider Sayfaları"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KPIs -->
+    <section class="section">
+        <div class="container">
+            <h3>Neden Shining?</h3>
+            <div class="kpis">
+                <div class="kpi">
+                    <div class="num">+120</div>
+                    <div>Kalemli model varyasyonu</div>
+                </div>
+                <div class="kpi">
+                    <div class="num">±5µm</div>
+                    <div>Toleransla üretim</div>
+                </div>
+                <div class="kpi">
+                    <div class="num">48 sa</div>
+                    <div>Örnek teslim süresi</div>
+                </div>
+                <div class="kpi">
+                    <div class="num">%99.5</div>
+                    <div>Tekrar edilebilirlik</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <!-- Sol taraf: logo + kısa motto -->
+            <div class="footer-brand">
+                <div class="logo-dot"></div>
+                <div>
+                    <h3>SHINING JEWELRY</h3>
+                    <p class="motto">Parıltıyı altından, güveni işimizden alıyoruz.</p>
+                </div>
+            </div>
+
+            <!-- Orta: navigation kısayolları -->
+            <div class="footer-links">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="kurumsal.html">Kurumsal</a>
+                <a href="urunler.html">Ürünler</a>
+                <a href="iletisim.html">İletişim</a>
+            </div>
+
+            <!-- Sağ: sosyal medya -->
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram" class="social">
+                    <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="ig-grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#FFF3C9" />
+                                <stop offset="60%" stop-color="#E5C36D" />
+                                <stop offset="100%" stop-color="#C9A646" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="10" width="28" height="28" rx="8" ry="8" fill="none" stroke="url(#ig-grad)"
+                          stroke-width="2.2" />
+                        <circle cx="24" cy="24" r="7" fill="none" stroke="url(#ig-grad)" stroke-width="2.2" />
+                        <circle cx="32" cy="16" r="2.6" fill="url(#ig-grad)" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="Facebook" class="social">
+                    <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="fb-grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#FFF3C9" />
+                                <stop offset="60%" stop-color="#E5C36D" />
+                                <stop offset="100%" stop-color="#C9A646" />
+                            </linearGradient>
+                        </defs>
+                        <path
+                          d="M28 16h6M28 16v-2a4 4 0 0 1 4-4h2M28 16h-4v8h4l-1 8h-3v8h-8V24h-4v-8h4v-2a8 8 0 0 1 8-8h4"
+                          fill="none" stroke="url(#fb-grad)" stroke-width="2.2" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="LinkedIn" class="social">
+                    <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="in-grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#FFF3C9" />
+                                <stop offset="60%" stop-color="#E5C36D" />
+                                <stop offset="100%" stop-color="#C9A646" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="18" width="8" height="20" fill="url(#in-grad)" />
+                        <circle cx="14" cy="12" r="3" fill="url(#in-grad)" />
+                        <rect x="22" y="18" width="16" height="20" fill="none" stroke="url(#in-grad)"
+                          stroke-width="2.2" />
+                        <path d="M24 32c0-6 10-6 10 0v6" fill="none" stroke="url(#in-grad)" stroke-width="2.2" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 SHINING JEWELRY — Kalemleme & kuyumculukta uzmanlık
+        </div>
+    </footer>
+
+    <script src="shared-slider.js" defer></script>
+</body>
+
+</html>

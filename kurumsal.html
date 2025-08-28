@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SHINING JEWELRY — Hakkımızda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="about-page">
+
+    <!-- NAV (index.html ile aynı yapı) -->
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="images/logo.png" alt="Shining Jewelry Logo"></a>
+        </div>
+        <nav>
+            <input type="checkbox" id="nav" class="hidden">
+            <label for="nav" class="nav-btn">
+                <i class="first"></i>
+                <i class="second"></i>
+                <i class="third"></i>
+            </label>
+            <div class="nav-wrapper">
+                <ul>
+                    <li><a href="index.html">ANA SAYFA</a></li>
+                    <li><a href="kurumsal.html" class="active">KURUMSAL</a></li>
+                    <li><a href="urunler.html">ÜRÜNLER</a></li>
+                    <li><a href="iletisim.html">İLETİŞİM</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero-kurumsal">
+        <div class="bg"></div>
+        <div class="container">
+            <h1>Hakkımızda</h1>
+            <p class="lead">Parıltıyı sadece altından değil, emeğimizden ve hikâyemizden alıyoruz. SHINING Jewelry, altın top ve elmas kalemli top üretiminde zanaatkârlıkla teknolojiyi birleştirir.</p>
+        </div>
+    </section>
+
+    <!-- HİKAYE -->
+    <section class="about section">
+        <div class="container grid-2">
+            <div>
+                <h2>Biz Kimiz?</h2>
+                <p class="lead">Hikâyemiz; küçük bir atölyede başlayan hayalin, ışığı en güzel yansıtan yüzeyleri ararken büyümesiyle başladı. Bugün SHINING Jewelry, fason altın top ve kalemli top üretiminde özelleşmiş bir ekip olarak; hassas işçilik, modern makine parkuru
+                    ve tutkulu bir üretim kültürüyle çalışıyor.</p>
+                <p class="lead muted">Her parça, ustalarımızın eliyle ve makinelerimizin ±5µm hassasiyetiyle hayat bulur. Bizim için her ürün, ışığın ve emeğin kesişiminde doğan küçük bir sanat eseridir.</p>
+                <br>
+                <a class="btn-primary" href="iletisim.html">İş Birliği İçin İletişime Geç</a>
+            </div>
+            <div class="about-img">
+                <img src="images/logo.png" alt="Usta kalemleme yaparken yakın plan">
+            </div>
+        </div>
+    </section>
+
+    <!-- MİSYON & VİZYON -->
+    <section class="section">
+        <div class="container">
+            <h2>Misyon & Vizyon</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="thumb"><img src="images/misyon.png" alt="Altın toplar — misyon"></div>
+                    <h3>Misyonumuz</h3>
+                    <p>Geleneksel el işçiliğini modern kalemleme ve taşlama teknolojileriyle buluşturmak; kuyumculuk sektörüne güvenilir, tekrarlanabilir ve estetik çözümler sunmak.</p>
+                </div>
+                <div class="card">
+                    <div class="thumb"><img src="images/vizyon.png" alt="Parlak yüzey — vizyon"></div>
+                    <h3>Vizyonumuz</h3>
+                    <p>Kalemli altın top denildiğinde akla gelen ilk marka olmak; Türk zanaatkârlığının değerini dünya pazarlarında parıltıyla duyurmak.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ATÖLYEDEN KARELER -->
+    <section class="gallery section">
+        <div class="container">
+            <h2>Modellerimizden Kareler</h2>
+            <div class="grid-3">
+                <img src="images/model1.jpg" alt="Atölyede altın toplar">
+                <img src="images/model10.png" alt="Elmas kalem makinesi çalışırken">
+                <img src="images/model5.png" alt="Parlak bitmiş ürünler">
+            </div>
+        </div>
+    </section>
+
+    <!-- KAPANIŞ -->
+    <section class="closing section">
+        <div class="container">
+            <p>SHINING Jewelry olarak parıltıyı altından, güveni işimizden alıyoruz. Bugün ve yarın; çözüm ortağınız olmaya hazırız.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Menü davranışı -->
+    <script>
+        (function() {
+            const chk = document.getElementById('nav');
+            const links = document.querySelectorAll('.nav-wrapper a');
+            const toggle = () => document.body.classList.toggle('menu-open', chk.checked);
+            chk.addEventListener('change', toggle);
+            links.forEach(a => a.addEventListener('click', () => {
+                if (chk.checked) {
+                    chk.checked = false;
+                    toggle();
+                }
+            }));
+        })();
+    </script>
+    <style>
+        body.menu-open {
+            overflow: hidden
+        }
+    </style>
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <!-- Sol taraf: logo + kısa motto -->
+            <div class="footer-brand">
+                <div class="logo-dot"></div>
+                <div>
+                    <h3>SHINING JEWELRY</h3>
+                    <p class="motto">Parıltıyı altından, güveni işimizden alıyoruz.</p>
+                </div>
+            </div>
+
+            <!-- Orta: navigation kısayolları -->
+            <div class="footer-links">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="kurumsal.html">Kurumsal</a>
+                <a href="urunler.html">Ürünler</a>
+                <a href="iletisim.html">İletişim</a>
+            </div>
+
+            <!-- Sağ: sosyal medya -->
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram" class="social">
+                    <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="ig-grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#FFF3C9" />
+                                <stop offset="60%" stop-color="#E5C36D" />
+                                <stop offset="100%" stop-color="#C9A646" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="10" width="28" height="28" rx="8" ry="8" fill="none" stroke="url(#ig-grad)"
+                          stroke-width="2.2" />
+                        <circle cx="24" cy="24" r="7" fill="none" stroke="url(#ig-grad)" stroke-width="2.2" />
+                        <circle cx="32" cy="16" r="2.6" fill="url(#ig-grad)" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="Facebook" class="social">
+                    <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="fb-grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#FFF3C9" />
+                                <stop offset="60%" stop-color="#E5C36D" />
+                                <stop offset="100%" stop-color="#C9A646" />
+                            </linearGradient>
+                        </defs>
+                        <path
+                          d="M28 16h6M28 16v-2a4 4 0 0 1 4-4h2M28 16h-4v8h4l-1 8h-3v8h-8V24h-4v-8h4v-2a8 8 0 0 1 8-8h4"
+                          fill="none" stroke="url(#fb-grad)" stroke-width="2.2" stroke-linecap="round"
+                          stroke-linejoin="round" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="LinkedIn" class="social">
+                    <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="in-grad" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#FFF3C9" />
+                                <stop offset="60%" stop-color="#E5C36D" />
+                                <stop offset="100%" stop-color="#C9A646" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="10" y="18" width="8" height="20" fill="url(#in-grad)" />
+                        <circle cx="14" cy="12" r="3" fill="url(#in-grad)" />
+                        <rect x="22" y="18" width="16" height="20" fill="none" stroke="url(#in-grad)"
+                          stroke-width="2.2" />
+                        <path d="M24 32c0-6 10-6 10 0v6" fill="none" stroke="url(#in-grad)" stroke-width="2.2" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 SHINING JEWELRY — All rights reserved.
+        </div>
+    </footer>
+</body>
+
+</html>
